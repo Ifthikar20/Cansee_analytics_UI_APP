@@ -43,6 +43,7 @@
 
       <div class="lp-actions">
         <router-link to="/pricing" class="lp-pricing">Pricing</router-link>
+        <router-link to="/demo" class="lp-pricing">Book a demo</router-link>
         <router-link to="/login" class="lp-start">Sign in</router-link>
         <button
           type="button"
@@ -67,6 +68,7 @@
           </div>
           <div class="lp-sheet-group">
             <router-link to="/pricing" @click="closeAll">Pricing</router-link>
+            <router-link to="/demo" @click="closeAll">Book a demo</router-link>
             <router-link to="/login" @click="closeAll">Sign in</router-link>
           </div>
         </div>
@@ -97,10 +99,10 @@
           </p>
 
           <div class="lp-ctas">
-            <a :href="DEMO_HREF" class="lp-btn lp-btn--solid">
+            <router-link to="/demo" class="lp-btn lp-btn--solid">
               Book a demo
               <ArrowRight class="lp-btn-icon" aria-hidden="true" />
-            </a>
+            </router-link>
             <router-link to="/login" class="lp-btn lp-btn--ghost">Sign in</router-link>
             <router-link to="/docs" class="lp-btn lp-btn--ghost">Read the docs</router-link>
           </div>
@@ -135,7 +137,7 @@
 
     <!-- ═══ Footer ═══ -->
     <footer class="lp-foot lp-wrap">
-      <span>© 2026 Cansee, Inc.</span>
+      <span>© 2026 Cansee</span>
       <nav class="lp-foot-links" aria-label="Legal">
         <router-link v-for="l in footerLinks" :key="l.to" :to="l.to">{{ l.label }}</router-link>
         <!-- Reopens the Cookiebot consent dialog. Only rendered when a
@@ -155,7 +157,6 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowRight, ChevronsUpDown, Menu, X } from '@lucide/vue'
 import { useForcedTheme } from '@/composables/useForcedTheme'
-import { DEMO_HREF } from '@/constants/support'
 
 useForcedTheme('dark')
 
@@ -204,6 +205,7 @@ const steps = [
 
 const footerLinks = [
   { label: 'Pricing', to: '/pricing' },
+  { label: 'Book a demo', to: '/demo' },
   { label: 'Blog', to: '/blog' },
   { label: 'Privacy', to: '/privacy' },
   { label: 'Terms', to: '/terms' },

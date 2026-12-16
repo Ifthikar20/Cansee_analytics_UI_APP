@@ -13,9 +13,6 @@
       Cansee accounts are by invitation. To ask for one, email
       <a :href="`mailto:${SALES_EMAIL}`">{{ SALES_EMAIL }}</a>.
     </p>
-
-    <h2>Company</h2>
-    <p>Cansee is operated by Alicorr LLC.</p>
   </InfoPage>
 </template>
 

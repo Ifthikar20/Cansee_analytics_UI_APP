@@ -21,7 +21,7 @@
     </main>
     <footer class="blog-foot">
       <div class="blog-foot-inner">
-        <span>&copy; 2026 Cansee, Inc.</span>
+        <span>&copy; 2026 Cansee</span>
         <nav class="blog-foot-links" aria-label="Footer">
           <router-link v-for="l in FOOTER_LINKS" :key="l.to" :to="l.to">{{ l.label }}</router-link>
         </nav>

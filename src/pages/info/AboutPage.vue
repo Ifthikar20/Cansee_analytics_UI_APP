@@ -8,9 +8,6 @@
       the answers recommend, which pages they cite, and what to change for each prompt.
     </p>
 
-    <h2>Company</h2>
-    <p>Cansee is operated by Alicorr LLC.</p>
-
     <h2>Get in touch</h2>
     <p>
       Email <a :href="`mailto:${GENERAL_EMAIL}`">{{ GENERAL_EMAIL }}</a>, or find the address for

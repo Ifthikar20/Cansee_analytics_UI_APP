@@ -72,6 +72,12 @@ const routes = [
         meta: { public: true }
     },
     {
+        path: '/demo',
+        name: 'demo',
+        component: () => import('@/pages/info/BookDemoPage.vue'),
+        meta: { public: true }
+    },
+    {
         path: '/contact',
         name: 'contact',
         component: () => import('@/pages/info/ContactPage.vue'),

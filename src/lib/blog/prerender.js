@@ -49,7 +49,7 @@ export function frameHtml(main) {
     '</div></header>' +
     `<main id="main" class="blog-main" tabindex="-1">${main}</main>` +
     '<footer class="blog-foot"><div class="blog-foot-inner">' +
-    '<span>&copy; 2026 Cansee, Inc.</span>' +
+    '<span>&copy; 2026 Cansee</span>' +
     `<nav class="blog-foot-links" aria-label="Footer">${foot}</nav>` +
     '</div></footer>' +
     '</div>'
