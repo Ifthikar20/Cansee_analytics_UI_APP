@@ -6,12 +6,14 @@ import { agentRoutes } from './agentRoutes'
 import { analyticsRoutes, settingsRoutes } from './analyticsRoutes'
 
 const routes = [
-    /* ── Public Landing Page ── */
+    /* ── Root ── Cansee is sold to businesses, not to the public, so there
+       is no public landing page: the root opens the app, and the dashboard's
+       sign-in guard sends a signed-out visitor to /login. Signed out, only
+       sign-in, Book a demo, Support and the legal and data pages are open. ── */
     {
         path: '/',
         name: 'landing',
-        component: () => import('@/pages/LandingPage.vue'),
-        meta: { public: true }
+        redirect: { name: 'dashboard' }
     },
     {
         path: '/welcome',
@@ -64,55 +66,60 @@ const routes = [
         meta: { public: true }
     },
 
-    /* ── Marketing / company (public) ── */
-    {
-        path: '/about',
-        name: 'about',
-        component: () => import('@/pages/info/AboutPage.vue'),
-        meta: { public: true }
-    },
+    /* ── Book a demo: the one way in for a business that is not a customer ── */
     {
         path: '/demo',
         name: 'demo',
         component: () => import('@/pages/info/BookDemoPage.vue'),
         meta: { public: true }
     },
+    /* ── Company, docs, blog and pricing: customers only. requiresAuth
+       sends a signed-out visitor to /login (and back here after signing in);
+       public keeps the page outside the onboarding and paywall funnel, as
+       before, so an account mid-onboarding or held by the paywall can still
+       read docs or compare plans. The build no longer prerenders the blog,
+       so no static copy bypasses this guard; `npm run prerender` still
+       writes it if the blog goes public again. ── */
+    {
+        path: '/about',
+        name: 'about',
+        component: () => import('@/pages/info/AboutPage.vue'),
+        meta: { requiresAuth: true, public: true }
+    },
     {
         path: '/contact',
         name: 'contact',
         component: () => import('@/pages/info/ContactPage.vue'),
-        meta: { public: true }
+        meta: { requiresAuth: true, public: true }
     },
     {
         path: '/docs',
         name: 'docs',
         component: () => import('@/pages/DocsPage.vue'),
-        meta: { public: true }
+        meta: { requiresAuth: true, public: true }
     },
-    /* ── Blog (public). Posts are src/content/blog/*.md; the build also
-       writes static HTML for these addresses (scripts/prerender-blog.mjs). ── */
+    /* Posts are src/content/blog/*.md. */
     {
         path: '/blog',
         name: 'blog',
         component: () => import('@/pages/blog/BlogIndexPage.vue'),
-        meta: { public: true }
+        meta: { requiresAuth: true, public: true }
     },
     {
         path: '/blog/:slug',
         name: 'blog-post',
         component: () => import('@/pages/blog/BlogPostPage.vue'),
         props: true,
-        meta: { public: true }
+        meta: { requiresAuth: true, public: true }
     },
-    /* ── The pricing window (public: the two plans, signed out too) ── */
     {
         path: '/pricing',
         name: 'pricing',
         component: () => import('@/pages/PricingPage.vue'),
-        meta: { public: true }
+        meta: { requiresAuth: true, public: true }
     },
 
-    /* ── Public Integrations Showcase ── hidden for now; redirect to landing ── */
+    /* ── Public Integrations Showcase ── hidden; redirect to the root ── */
     { path: '/integrations',          redirect: '/' },
     { path: '/integration/:slug',     redirect: '/' },
 
@@ -265,9 +272,9 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to) {
-        // A hash means an in-page anchor (the landing page's #features,
-        // #how and #faq). The blanket top: 0 below swallowed every one of
-        // them. vue-router ignores scroll-margin-top, so read it off the
+        // A hash means an in-page anchor (a docs or legal section). The
+        // blanket top: 0 below swallowed every one of them. vue-router
+        // ignores scroll-margin-top, so read it off the
         // target and pass it as the offset — that keeps the clearance
         // owned by the page's CSS rather than hard-coded here.
         let target = null
@@ -296,7 +303,7 @@ let sessionRestored = false
 // drop the checkout_id and strand the activation.
 const GATE_EXEMPT = new Set([
     'login', 'register', 'forgot-password',
-    'landing', 'terms', 'privacy', 'support', 'pricing',
+    'terms', 'privacy', 'support', 'pricing',
     'dashboard', 'paywall', 'billing', 'not-found',
 ])
 
@@ -340,7 +347,9 @@ router.beforeEach(async (to, from, next) => {
         return next({ name: 'login', query: { redirect: to.fullPath } })
     }
 
-    // Public pages (like landing) are accessible to everyone
+    // Public pages skip the guest bounce and the onboarding/paywall funnel.
+    // Combined with requiresAuth (checked above), the page is for signed-in
+    // users only but still outside the funnel.
     if (to.meta.public) {
         return next()
     }

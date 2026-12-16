@@ -34,8 +34,8 @@ Public sign-up is closed, so local accounts are created from the API repository
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server with hot reload on port 5173 |
-| `npm run build` | Production build into `dist/`, then `npm run prerender` |
-| `npm run prerender` | Writes the static blog pages, `sitemap.xml` and `robots.txt` into `dist/` (see Blog) |
+| `npm run build` | Production build into `dist/` |
+| `npm run prerender` | Writes the static blog pages, `sitemap.xml` and `robots.txt` into `dist/`. Not part of the build (see Blog) |
 | `npm run preview` | Serve the `dist/` build locally |
 | `npm run lint` | ESLint over `src/` and `scripts/` (CI runs this) |
 | `npm run lint:fix` | ESLint with automatic fixes |
@@ -68,13 +68,19 @@ Posts are Markdown files in `src/content/blog/<slug>.md`, with frontmatter (`tit
 `src/lib/blog/validate.js` holds the rules. They are bundled at build time and served at `/blog`
 and `/blog/<slug>`; zero posts is fine.
 
+Cansee is for business customers, so the blog, like the landing page, pricing, docs, about and
+contact pages, is open only to signed-in users: a signed-out visitor is sent to `/login`. Signed
+out, only the sign-in pages, `/demo`, `/support` and the legal and data pages are open.
+
 - `vite build` stops with a message naming the file and field when a post breaks a rule
   (`scripts/blog-content.mjs`). Advice, such as the suggested length, is printed as a warning.
-- `npm run prerender` (part of `npm run build`) writes `dist/blog/index.html` and
+- `npm run prerender` writes `dist/blog/index.html` and
   `dist/blog/<slug>/index.html`: the built `index.html` with the page's markup, head tags and
   JSON-LD baked in, so crawlers that run no JavaScript see the article and the app still starts
   on top of it. It also writes `dist/sitemap.xml` and `dist/robots.txt`. nginx (in the API
-  repository) serves these files before falling back to the app.
+  repository) serves these files before falling back to the app. It is not part of
+  `npm run build` while the blog needs a sign-in, since static copies would be served to anyone;
+  the build ships `public/robots.txt` instead.
 
 ## Deploy
 

@@ -8,9 +8,12 @@
         <router-link to="/" class="auth-home" aria-label="Cansee home">
           <img src="/images/cansee-logo.png" alt="Cansee" class="auth-logo" />
         </router-link>
-        <router-link to="/" class="auth-back">
-          <ArrowLeft class="auth-back-icon" aria-hidden="true" />
-          Back to home
+        <!-- No public home page to go back to (the root opens the app, which
+             sends a signed-out visitor here). A business that is not a
+             customer yet gets in through a demo. -->
+        <router-link to="/demo" class="auth-demo">
+          Book a demo
+          <ArrowRight class="auth-demo-icon" aria-hidden="true" />
         </router-link>
       </header>
 
@@ -61,7 +64,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import { ArrowLeft, Check } from '@lucide/vue'
+import { ArrowRight, Check } from '@lucide/vue'
 import api from '@/api/client'
 import { useForcedTheme } from '@/composables/useForcedTheme'
 
@@ -148,7 +151,7 @@ onMounted(async () => {
   filter: var(--logo-filter);
 }
 
-.auth-back {
+.auth-demo {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -158,11 +161,11 @@ onMounted(async () => {
   transition: color 0.15s ease;
 }
 
-.auth-back:hover {
+.auth-demo:hover {
   color: var(--foreground);
 }
 
-.auth-back-icon {
+.auth-demo-icon {
   width: 16px;
   height: 16px;
 }
