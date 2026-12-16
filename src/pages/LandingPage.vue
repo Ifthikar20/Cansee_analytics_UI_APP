@@ -97,10 +97,11 @@
           </p>
 
           <div class="lp-ctas">
-            <router-link to="/login" class="lp-btn lp-btn--solid">
-              Sign in
+            <a :href="DEMO_HREF" class="lp-btn lp-btn--solid">
+              Book a demo
               <ArrowRight class="lp-btn-icon" aria-hidden="true" />
-            </router-link>
+            </a>
+            <router-link to="/login" class="lp-btn lp-btn--ghost">Sign in</router-link>
             <router-link to="/docs" class="lp-btn lp-btn--ghost">Read the docs</router-link>
           </div>
         </div>
@@ -154,6 +155,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowRight, ChevronsUpDown, Menu, X } from '@lucide/vue'
 import { useForcedTheme } from '@/composables/useForcedTheme'
+import { DEMO_HREF } from '@/constants/support'
 
 useForcedTheme('dark')
 

@@ -12,3 +12,12 @@ export const GENERAL_EMAIL = 'hello@cansee.ai'
 
 /** Prefilled subject so mailbox filters can route these. */
 export const SUPPORT_SUBJECT = 'Cansee support request'
+
+/**
+ * Where "Book a demo" goes. A prefilled email to sales until there is a
+ * booking page; swap this for a scheduling link and every button follows.
+ */
+export const DEMO_SUBJECT = 'Cansee demo request'
+export const DEMO_HREF =
+    `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(DEMO_SUBJECT)}` +
+    `&body=${encodeURIComponent('Company:\nWebsite:\nWhat would you like to see?\n')}`
